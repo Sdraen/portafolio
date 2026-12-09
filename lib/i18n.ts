@@ -160,6 +160,7 @@ type HomeCopy = {
     large: string
     largeEmphasis: string
     bio: string
+    clientWork: string
     codeMindset: string
     codeFocus: string
     codeLearning: string
@@ -238,6 +239,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       large: "Construyo software a partir del trabajo real:",
       largeEmphasis: "personas, datos y decisiones.",
       bio: "Soy titulado de Ingeniería de Ejecución en Computación e Informática de la Universidad del Bío-Bío y vivo en Concepción. Construyo sistemas completos, desde los requisitos y el modelado de procesos hasta la interfaz, la API, los datos y el despliegue. También manejo WordPress para crear, configurar y mantener sitios web.",
+      clientWork: "Desarrollé la landing page de",
       codeMindset: "analítico",
       codeFocus: "procesos reales",
       codeLearning: "continuo",
@@ -302,6 +304,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     about: {
       eyebrow: "01 / ABOUT ME", title: "Software grounded in", emphasis: "operations.", large: "I build software around the work itself:", largeEmphasis: "people, data and decisions.",
       bio: "I graduated in Computer Engineering from Universidad del Bío-Bío and live in Concepción, Chile. I build complete systems, from requirements and process modeling to interfaces, APIs, data and deployment. I also use WordPress to build, configure and maintain websites.", codeMindset: "analytical", codeFocus: "real workflows", codeLearning: "continuous", codeStatus: "available to contribute",
+      clientWork: "I built the landing page for",
       skills: [{ number: "01", title: "Complete products", description: "I connect interface, logic, data and deployment so the system works as one unit." }, { number: "02", title: "Processes and data", description: "I model workflows, permissions and validations around how each organization actually works." }, { number: "03", title: "Responsible delivery", description: "I prioritize clear code, performance and technical decisions another team can maintain." }],
     },
     work: {
@@ -332,6 +335,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     tickerAria: "Principais tecnologias",
     about: {
       eyebrow: "01 / SOBRE MIM", title: "Software com contexto", emphasis: "operacional.", large: "Construo software a partir do trabalho real:", largeEmphasis: "pessoas, dados e decisões.", bio: "Sou formado em Engenharia de Computação pela Universidad del Bío-Bío e moro em Concepción, Chile. Construo sistemas completos, dos requisitos e da modelagem de processos à interface, API, dados e implantação. Também trabalho com WordPress para criar, configurar e manter sites.", codeMindset: "analítico", codeFocus: "processos reais", codeLearning: "contínuo", codeStatus: "disponível para contribuir",
+      clientWork: "Desenvolvi a landing page da",
       skills: [{ number: "01", title: "Produto completo", description: "Conecto interface, lógica, dados e implantação para que o sistema funcione como uma unidade." }, { number: "02", title: "Processos e dados", description: "Modelo fluxos, permissões e validações conforme o funcionamento real de cada organização." }, { number: "03", title: "Entrega responsável", description: "Priorizo código claro, desempenho e decisões técnicas que outra equipe possa manter." }],
     },
     work: {
@@ -360,6 +364,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     tickerAria: "Technologies principales",
     about: {
       eyebrow: "01 / À PROPOS", title: "Des logiciels ancrés dans", emphasis: "les opérations.", large: "Je construis des logiciels à partir du travail réel :", largeEmphasis: "les personnes, les données et les décisions.", bio: "Je suis diplômé en génie informatique de l'Universidad del Bío-Bío et je vis à Concepción, au Chili. Je construis des systèmes complets, des besoins et de la modélisation des processus jusqu'à l'interface, l'API, les données et le déploiement. J'utilise également WordPress pour créer, configurer et maintenir des sites web.", codeMindset: "analytique", codeFocus: "processus réels", codeLearning: "continu", codeStatus: "disponible pour contribuer",
+      clientWork: "J’ai développé la page de destination de",
       skills: [{ number: "01", title: "Produit complet", description: "Je relie interface, logique, données et déploiement pour que le système fonctionne comme un tout." }, { number: "02", title: "Processus et données", description: "Je modélise les parcours, les permissions et les validations selon le fonctionnement réel de chaque organisation." }, { number: "03", title: "Livraison responsable", description: "Je privilégie un code clair, la performance et des décisions techniques qu'une autre équipe peut maintenir." }],
     },
     work: {

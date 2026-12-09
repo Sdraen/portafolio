@@ -299,7 +299,13 @@ export function Portfolio({ locale }: { locale: Locale }) {
               <m.article className="bento bento-story" {...reveal}>
                 <div className="bento-icon"><Braces /></div>
                 <p className="large-copy">{content.about.large} <span>{content.about.largeEmphasis}</span></p>
-                <div className="story-footer"><p>{content.about.bio}</p><span>ANDRÉS<br />TORRES</span></div>
+                <div className="story-footer">
+                  <div>
+                    <p>{content.about.bio}</p>
+                    <p className="story-client">{content.about.clientWork} <a href="https://vasalchile.cl/">VASAL SpA</a>.</p>
+                  </div>
+                  <span>ANDRÉS<br />TORRES</span>
+                </div>
               </m.article>
               <m.article className="bento bento-code" {...reveal} transition={{ ...reveal.transition, delay: .08 }}>
                 <div className="code-top"><span>andres.ts</span><i /><i /><i /></div>
