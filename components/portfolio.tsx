@@ -136,11 +136,22 @@ function CvDownloadDialog({ open, copy, href, filename, onClose, returnFocusRef 
   )
 }
 
-function ProjectVisual({ color, publicDemo, activeOperation }: {
+function ProjectVisual({ color, preview, publicDemo, activeOperation }: {
   color: HomeProject["color"]
+  preview?: HomeProject["preview"]
   publicDemo: string
   activeOperation: string
 }) {
+  if (preview) return (
+    <div className="project-art art-cyan art-site-preview" aria-hidden="true">
+      <div className="commerce-browser">
+        <div className="commerce-browser-top"><i /><i /><i /><span>{preview.domain}</span></div>
+        <div className="commerce-screenshot">
+          <Image src={preview.image} alt="" fill sizes="(max-width: 680px) 80vw, (max-width: 1100px) 40vw, 520px" />
+        </div>
+      </div>
+    </div>
+  )
   if (color === "cyan") return (
     <div className="project-art art-cyan" aria-hidden="true">
       <div className="commerce-browser">
@@ -211,7 +222,7 @@ function ProjectCard({ project, index, locale, viewCase, exploreAdmin, publicDem
         {...(!project.caseSlug ? { target: "_blank", rel: "noreferrer" } : {})}
         aria-label={`${primaryAction}: ${project.title}`}>
         <div className="project-meta"><span>{project.number}</span><span>{project.label}</span><ArrowUpRight /></div>
-        <ProjectVisual color={project.color} publicDemo={publicDemo} activeOperation={activeOperation} />
+        <ProjectVisual color={project.color} preview={project.preview} publicDemo={publicDemo} activeOperation={activeOperation} />
         <div className="project-copy"><h3>{project.title}</h3><p>{project.description}</p><div className="project-copy-footer"><div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><span className="project-action">{primaryAction} <ArrowUpRight /></span></div></div>
       </a>
       {project.adminHref && <a className="project-admin-link" href={project.adminHref} target="_blank" rel="noreferrer"><span><Layers3 /> {exploreAdmin}</span><ArrowUpRight /></a>}

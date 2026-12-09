@@ -61,6 +61,8 @@
 .commerce-browser-top span{max-width:58%;margin-left:9px;padding:4px 10px;border-radius:20px;background:rgba(17,17,15,.08);overflow:hidden;color:rgba(17,17,15,.6);font-family:var(--font-mono),monospace;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
 .commerce-screenshot{position:relative;height:calc(100% - 34px)}
 .commerce-screenshot img{object-fit:cover;object-position:top}
+.art-site-preview{background:linear-gradient(135deg,#dce8f8,#91b6dd)}
+.art-site-preview .commerce-screenshot img{object-position:center}
 .commerce-live{position:absolute;right:6%;bottom:9%;padding:10px 14px;border:2px solid var(--ink);border-radius:50px;background:var(--lime);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;gap:8px;font-family:var(--font-mono),monospace;font-size:10px;font-weight:800;text-transform:uppercase;transform:rotate(4deg)}
 .commerce-live i{width:7px;height:7px;border-radius:50%;background:#178c50;box-shadow:0 0 0 4px rgba(23,140,80,.16)}
 .project-copy-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}

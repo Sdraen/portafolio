@@ -123,7 +123,18 @@ export type HomeProject = {
   action: string
   adminHref: string | null
   caseSlug: ProjectSlug | null
+  preview?: { image: string; domain: string }
 }
+
+const vasalProject = {
+  number: "06",
+  title: "VASAL SpA",
+  color: "orange",
+  href: "https://vasalchile.cl/",
+  adminHref: null,
+  caseSlug: null,
+  preview: { image: "/projects/vasal.webp", domain: "vasalchile.cl" },
+} satisfies Omit<HomeProject, "label" | "description" | "tags" | "action">
 
 type HomeCopy = {
   languageLabel: string
@@ -265,6 +276,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         { number: "03", title: "Sistema Avícola IECI", label: "Plataforma de gestión", color: "lime", description: "Proyecto de título construido a partir de una operación avícola real para centralizar inventario, ventas, sanidad y reportes.", tags: ["TypeScript", "React", "Express", "Docker"], href: "https://github.com/Sdraen/avicola-app", action: "Ver código", adminHref: null, caseSlug: "sistema-avicola-ieci" },
         { number: "04", title: "OpenCV App", label: "Aplicación móvil en desarrollo", color: "violet", description: "Proyecto móvil en desarrollo para trabajar con procesamiento de imágenes y visión computacional mediante OpenCV.", tags: ["OpenCV", "Android", "C++", "Java"], href: "https://github.com/Sdraen/opencv-app-python", action: "Ver código", adminHref: null, caseSlug: null },
         { number: "05", title: "PERRINES UBB", label: "Proyecto universitario en equipo", color: "orange", description: "Experiencia colaborativa de desarrollo web enfocada en organizar y publicar contenido académico con una solución simple.", tags: ["JavaScript", "CSS", "HTML"], href: "https://github.com/B4yr0ndg/PERRINES-UBB-", action: "Ver código", adminHref: null, caseSlug: null },
+        { ...vasalProject, label: "Landing page", description: "Desarrollé la landing page de VASAL SpA para presentar sus servicios de ingeniería, electricidad, construcción y seguridad.", tags: ["Desarrollo web"], action: "Visitar sitio" },
       ],
     },
     process: {
@@ -315,6 +327,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         { number: "03", title: "Sistema Avícola IECI", label: "Management platform", color: "lime", description: "Degree project based on a real poultry operation to centralize inventory, sales, health records and reporting.", tags: ["TypeScript", "React", "Express", "Docker"], href: "https://github.com/Sdraen/avicola-app", action: "View code", adminHref: null, caseSlug: "sistema-avicola-ieci" },
         { number: "04", title: "OpenCV App", label: "Mobile app in development", color: "violet", description: "Mobile project in development for image processing and computer vision work with OpenCV.", tags: ["OpenCV", "Android", "C++", "Java"], href: "https://github.com/Sdraen/opencv-app-python", action: "View code", adminHref: null, caseSlug: null },
         { number: "05", title: "PERRINES UBB", label: "Team university project", color: "orange", description: "Collaborative web development experience focused on organizing and publishing academic content with a simple solution.", tags: ["JavaScript", "CSS", "HTML"], href: "https://github.com/B4yr0ndg/PERRINES-UBB-", action: "View code", adminHref: null, caseSlug: null },
+        { ...vasalProject, label: "Landing page", description: "I built the landing page for VASAL SpA to showcase its engineering, electrical, construction and security services.", tags: ["Web development"], action: "Visit site" },
       ],
     },
     process: { eyebrow: "03 / HOW I WORK", title: "A methodical process", connector: "and", emphasis: "clear communication.", items: [{ number: "01", title: "Understand", description: "I review the current process, the people involved and the outcome that needs to improve.", label: "DIAGNOSE" }, { number: "02", title: "Define", description: "I define scope, data, workflows and risks before committing to a technical solution.", label: "PLAN" }, { number: "03", title: "Implement", description: "I build in stages, test critical flows and leave a foundation that can be maintained.", label: "DELIVER" }] },
@@ -346,6 +359,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         { number: "03", title: "Sistema Avícola IECI", label: "Plataforma de gestão", color: "lime", description: "Projeto de graduação baseado em uma operação avícola real para centralizar estoque, vendas, sanidade e relatórios.", tags: ["TypeScript", "React", "Express", "Docker"], href: "https://github.com/Sdraen/avicola-app", action: "Ver código", adminHref: null, caseSlug: "sistema-avicola-ieci" },
         { number: "04", title: "OpenCV App", label: "Aplicativo móvel em desenvolvimento", color: "violet", description: "Projeto móvel em desenvolvimento para trabalhar com processamento de imagens e visão computacional por meio do OpenCV.", tags: ["OpenCV", "Android", "C++", "Java"], href: "https://github.com/Sdraen/opencv-app-python", action: "Ver código", adminHref: null, caseSlug: null },
         { number: "05", title: "PERRINES UBB", label: "Projeto universitário em equipe", color: "orange", description: "Experiência colaborativa de desenvolvimento web focada em organizar e publicar conteúdo acadêmico com uma solução simples.", tags: ["JavaScript", "CSS", "HTML"], href: "https://github.com/B4yr0ndg/PERRINES-UBB-", action: "Ver código", adminHref: null, caseSlug: null },
+        { ...vasalProject, label: "Landing page", description: "Desenvolvi a landing page da VASAL SpA para apresentar seus serviços de engenharia, eletricidade, construção e segurança.", tags: ["Desenvolvimento web"], action: "Visitar site" },
       ],
     },
     process: { eyebrow: "03 / COMO TRABALHO", title: "Trabalho com método", connector: "e", emphasis: "comunicação clara.", items: [{ number: "01", title: "Entender", description: "Analiso o processo atual, as pessoas envolvidas e o resultado que precisa melhorar.", label: "DIAGNOSTICAR" }, { number: "02", title: "Definir", description: "Delimito escopo, dados, fluxos e riscos antes de assumir uma solução técnica.", label: "PLANEJAR" }, { number: "03", title: "Implementar", description: "Construo por etapas, testo os fluxos críticos e deixo uma base que possa ser mantida.", label: "ENTREGAR" }] },
@@ -375,6 +389,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         { number: "03", title: "Sistema Avícola IECI", label: "Plateforme de gestion", color: "lime", description: "Projet de fin d'études fondé sur une exploitation avicole réelle pour centraliser inventaire, ventes, suivi sanitaire et rapports.", tags: ["TypeScript", "React", "Express", "Docker"], href: "https://github.com/Sdraen/avicola-app", action: "Voir le code", adminHref: null, caseSlug: "sistema-avicola-ieci" },
         { number: "04", title: "OpenCV App", label: "Application mobile en développement", color: "violet", description: "Projet mobile en développement consacré au traitement d'images et à la vision par ordinateur avec OpenCV.", tags: ["OpenCV", "Android", "C++", "Java"], href: "https://github.com/Sdraen/opencv-app-python", action: "Voir le code", adminHref: null, caseSlug: null },
         { number: "05", title: "PERRINES UBB", label: "Projet universitaire en équipe", color: "orange", description: "Expérience collaborative de développement web visant à organiser et publier du contenu académique avec une solution simple.", tags: ["JavaScript", "CSS", "HTML"], href: "https://github.com/B4yr0ndg/PERRINES-UBB-", action: "Voir le code", adminHref: null, caseSlug: null },
+        { ...vasalProject, label: "Page de destination", description: "J’ai développé la page de destination de VASAL SpA pour présenter ses services d’ingénierie, d’électricité, de construction et de sécurité.", tags: ["Développement web"], action: "Visiter le site" },
       ],
     },
     process: { eyebrow: "03 / MA FAÇON DE TRAVAILLER", title: "Une méthode de travail", connector: "et", emphasis: "une communication claire.", items: [{ number: "01", title: "Comprendre", description: "J'analyse le processus actuel, les personnes concernées et le résultat à améliorer.", label: "DIAGNOSTIQUER" }, { number: "02", title: "Définir", description: "Je délimite le périmètre, les données, les parcours et les risques avant de retenir une solution technique.", label: "PLANIFIER" }, { number: "03", title: "Mettre en œuvre", description: "Je construis par étapes, teste les parcours critiques et laisse une base qui peut être maintenue.", label: "LIVRER" }] },
