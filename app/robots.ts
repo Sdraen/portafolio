@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next"
+import { siteUrl } from "@/lib/site"
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://www.andrestorres.cl/sitemap.xml",
-    host: "https://www.andrestorres.cl",
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   }
 }

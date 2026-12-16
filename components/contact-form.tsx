@@ -2,7 +2,7 @@
 
 import { AlertCircle, CheckCircle2, LoaderCircle, Send } from "lucide-react"
 import { AnimatePresence, m, useReducedMotion } from "framer-motion"
-import { useState, type FormEvent } from "react"
+import { useEffect, useState, type FormEvent } from "react"
 import type { ContactFormCopy } from "@/lib/i18n"
 
 type FormStatus = "idle" | "sending" | "success" | "error"
@@ -15,16 +15,14 @@ const fieldVariants = {
   exit: { opacity: 0, y: -10, transition: { duration: .2 } },
 }
 
-const gridVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: .065, delayChildren: .08 } },
-}
-
 export function ContactForm({ copy }: { copy: ContactFormCopy }) {
   const [inquiryType, setInquiryType] = useState("")
   const [status, setStatus] = useState<FormStatus>("idle")
+  const [ready, setReady] = useState(false)
   const reduceMotion = useReducedMotion()
   const isConfigured = Boolean(accessKey)
+
+  useEffect(() => setReady(true), [])
 
   async function submitForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -52,15 +50,12 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
   }
 
   return (
-    <m.form
+    <form
       className="proposal-form"
       id="contacto-form"
       data-status={status}
       onSubmit={submitForm}
-      initial={reduceMotion ? false : { opacity: 0, y: 28, scale: .985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: .22 }}
-      transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}
+      method="post"
     >
       <span className="form-decor form-decor-a" aria-hidden="true" />
       <span className="form-decor form-decor-b" aria-hidden="true" />
@@ -72,31 +67,31 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
       <input type="hidden" name="from_name" value="Portafolio de Andrés Torres" />
       <input className="contact-honeypot" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-      <m.div className="form-heading" initial={reduceMotion ? false : { opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: .18, duration: .45 }}>
+      <div className="form-heading">
         <span>{copy.heading}</span>
         <p>{copy.reply}</p>
-      </m.div>
+      </div>
 
-      <m.div className="form-grid" variants={gridVariants} initial={reduceMotion ? false : "hidden"} whileInView="visible" viewport={{ once: true, amount: .12 }}>
-        <m.label variants={fieldVariants}>
+      <div className="form-grid">
+        <label>
           <span>{copy.name}</span>
           <input type="text" name="name" placeholder={copy.namePlaceholder} autoComplete="name" maxLength={100} required />
-        </m.label>
-        <m.label variants={fieldVariants}>
+        </label>
+        <label>
           <span>{copy.email}</span>
           <input type="email" name="email" placeholder={copy.emailPlaceholder} autoComplete="email" maxLength={254} required />
-        </m.label>
-        <m.label variants={fieldVariants}>
+        </label>
+        <label>
           <span>{copy.reason}</span>
           <select name="inquiry_type" value={inquiryType} onChange={event => setInquiryType(event.target.value)} required>
             <option value="" disabled>{copy.reasonPlaceholder}</option>
             {copy.inquiryOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
-        </m.label>
-        <m.label variants={fieldVariants}>
+        </label>
+        <label>
           <span>{copy.company} <i>{copy.optional}</i></span>
           <input type="text" name="company" placeholder={copy.companyPlaceholder} autoComplete="organization" maxLength={120} />
-        </m.label>
+        </label>
 
         <AnimatePresence initial={false}>
           {inquiryType === "software" && [
@@ -117,26 +112,27 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
           ]}
         </AnimatePresence>
 
-        <m.label className="form-message" variants={fieldVariants} layout={!reduceMotion}>
+        <m.label className="form-message" layout={!reduceMotion}>
           <span>{copy.message}</span>
           <textarea name="message" placeholder={copy.messagePlaceholder} rows={5} minLength={20} maxLength={5000} required />
         </m.label>
 
-      </m.div>
+      </div>
 
-      <m.div className="form-footer" initial={reduceMotion ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: .5, duration: .4 }}>
+      <div className="form-footer">
         <p>{copy.privacy}</p>
-        <m.button type="submit" disabled={!isConfigured || status === "sending"} whileHover={reduceMotion ? undefined : { y: -3, scale: 1.02 }} whileTap={reduceMotion ? undefined : { scale: .97 }}>
+        <m.button type="submit" disabled={!ready || !isConfigured || status === "sending"} whileHover={reduceMotion ? undefined : { y: -3, scale: 1.02 }} whileTap={reduceMotion ? undefined : { scale: .97 }}>
           {status === "sending" ? <LoaderCircle className="form-spinner" /> : <Send />}
           {status === "sending" ? copy.sending : copy.send}
         </m.button>
-      </m.div>
+      </div>
+      <noscript><p className="form-notice">{copy.noScript}</p></noscript>
 
       <AnimatePresence mode="popLayout">
         {status === "success" && <m.div className="form-notice form-success" role="status" initial={{ opacity: 0, y: 10, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6 }}><CheckCircle2 /> {copy.success}</m.div>}
         {status === "error" && <m.div className="form-notice form-error" role="alert" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}><AlertCircle /> {copy.error}</m.div>}
       </AnimatePresence>
       {!isConfigured && <div className="form-notice form-error" role="alert"><AlertCircle /> {copy.unavailable}</div>}
-    </m.form>
+    </form>
   )
 }
