@@ -2,7 +2,7 @@
 
 Portafolio profesional multilingüe de Andrés Torres, desarrollador full-stack de Concepción, Chile. Presenta proyectos, casos de estudio, experiencia técnica y un formulario de contacto protegido contra spam.
 
-[Visitar andrestorres.cl](https://www.andrestorres.cl/) · [LinkedIn](https://www.linkedin.com/in/andr%C3%A9s-felipe-torres-castro-016587327/) · [GitHub](https://github.com/sdraen)
+[Visitar portafolio](https://sdraen.github.io/) · [LinkedIn](https://www.linkedin.com/in/andr%C3%A9s-felipe-torres-castro-016587327/) · [GitHub](https://github.com/sdraen)
 
 ![Vista previa del portafolio de Andrés Torres](public/og-image.png)
 
@@ -184,20 +184,20 @@ npm run worker:deploy
 
 ## Publicación
 
-El proyecto utiliza `output: "export"` en `next.config.js`. El comando `npm run build:pages` genera el sitio estático, lo mueve a `docs/` y conserva los archivos necesarios para el dominio personalizado.
+El proyecto utiliza `output: "export"` en `next.config.js`. El comando `npm run build:pages` guarda la exportación en `docs/`.
 
 ```text
-Código fuente → Next.js export → docs/ → GitHub Pages → Cloudflare → andrestorres.cl
+Código fuente → Next.js export → docs/ → Sdraen/Sdraen.github.io → GitHub Pages
 ```
 
-GitHub Pages publica la carpeta `docs/` desde la rama `main`. Cloudflare administra DNS, HTTPS, CDN y protección del tráfico.
+El sitio activo se publica desde la raíz de la rama `main` de `Sdraen/Sdraen.github.io`. Su exportación no incluye `CNAME`.
 
 ## Autor
 
 **Andrés Torres**  
 Desarrollador full-stack · Concepción, Chile
 
-- Sitio: [andrestorres.cl](https://www.andrestorres.cl/)
+- Sitio: [sdraen.github.io](https://sdraen.github.io/)
 - GitHub: [github.com/sdraen](https://github.com/sdraen)
 - LinkedIn: [Andrés Felipe Torres Castro](https://www.linkedin.com/in/andr%C3%A9s-felipe-torres-castro-016587327/)
 - Correo: [andrestorresdev@gmail.com](mailto:andrestorresdev@gmail.com)

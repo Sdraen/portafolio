@@ -212,3 +212,30 @@ html[data-theme="dark"] ::selection{color:#11110f}
 @media(max-width:680px){.theme-toggle{width:41px;height:41px}.topbar-actions{gap:6px}.turnstile-field{padding:11px}.turnstile-heading{align-items:flex-start;flex-wrap:wrap}.turnstile-heading small{width:100%;margin-left:25px}.cv-dialog-backdrop{padding:18px}body[data-scroll-locked="true"] .topbar-wrap{padding-right:calc(12px + var(--scrollbar-compensation,0px))}body[data-scroll-locked="true"] .cv-dialog-backdrop{padding-right:calc(18px + var(--scrollbar-compensation,0px))}.cv-dialog{padding:28px 22px 24px;border-radius:23px;box-shadow:7px 8px 0 var(--lime)}.cv-dialog-close{top:14px;right:14px}.cv-dialog-actions{align-items:stretch;flex-direction:column-reverse}.cv-dialog-actions button,.cv-dialog-actions a{width:100%}}
 
 @media(prefers-reduced-motion:reduce){body,.theme-toggle,.theme-toggle-icons svg{transition:none!important}.form-decor-a,.form-decor-b{animation:none!important}}
+
+.hero-sticker{transform:rotate(8deg)}
+.art-site-preview.art-lime{background:var(--lime)}
+.art-site-preview .commerce-browser-top span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.art-site-preview .commerce-screenshot img{object-fit:cover;object-position:center 40%}
+.illustration-rows{display:grid;gap:9px;margin-top:12px}
+.illustration-rows i{height:6px;width:64%;border-radius:5px;background:rgba(17,17,15,.18)}
+.illustration-rows i:nth-child(2){width:82%}
+.illustration-rows i:last-child{width:53%}
+.art-lime .illustration-badge,.art-orange .illustration-badge{background:#fffef9;color:#11110f}
+
+.cv-dialog-backdrop{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;overflow:auto;background:transparent;color:inherit;backdrop-filter:none}
+.cv-dialog-backdrop:not([open]){display:none}
+.cv-dialog-backdrop::backdrop{background:rgba(17,17,15,.64);backdrop-filter:blur(12px)}
+.cv-dialog-backdrop[open] .cv-dialog{animation:cv-dialog-in .28s ease-out}
+.cv-dialog-backdrop[open]{align-items:safe center;scroll-padding:20px}
+.contact-layout .contact-copy h2 em{white-space:normal;overflow-wrap:anywhere}
+.proposal-form :is(input,select,textarea){font-size:1rem;scroll-margin-block:16px}
+@keyframes cv-dialog-in{from{transform:translateY(14px) scale(.98);opacity:.65}to{transform:none;opacity:1}}
+@media(max-width:680px){
+  .hero-section{min-height:auto;padding:98px 20px 56px}
+  .hero-kicker{margin:12px 0 27px}
+  .hero-title{font-size:clamp(2.65rem,13.3vw,4.8rem)}
+  .site-shell[data-locale] .hero-title>span{overflow:visible;overflow-wrap:anywhere}
+  .site-shell[data-locale="pt"] .hero-title{font-size:clamp(2.65rem,13.3vw,4.8rem)}
+  .hero-bottom{margin-top:26px;gap:22px}
+}

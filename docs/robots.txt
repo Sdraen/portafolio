@@ -1,5 +1,5 @@
 User-Agent: *
 Allow: /
 
-Host: https://www.andrestorres.cl
-Sitemap: https://www.andrestorres.cl/sitemap.xml
+Host: https://sdraen.github.io
+Sitemap: https://sdraen.github.io/sitemap.xml

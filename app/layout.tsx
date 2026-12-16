@@ -4,13 +4,14 @@ import { Inter, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@/components/analytics"
 import { ThemeProvider } from "@/components/theme-provider"
 import { languageAlternates } from "@/lib/i18n"
+import { siteUrl } from "@/lib/site"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.andrestorres.cl"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Andrés Torres | Desarrollador Full-Stack en Chile",
     template: "%s | Andrés Torres",
@@ -49,8 +50,8 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Andrés Torres",
-  url: "https://www.andrestorres.cl",
-  image: "https://www.andrestorres.cl/android-chrome-512x512.png",
+  url: siteUrl,
+  image: `${siteUrl}/android-chrome-512x512.png`,
   jobTitle: "Desarrollador Full-Stack",
   email: "mailto:andrestorresdev@gmail.com",
   address: {
